@@ -1,6 +1,6 @@
 package cl.duoc.bicilog.model;
 
-public abstract class OrdenEnvio {
+public abstract class OrdenEnvio implements Resumible {
     private int id;
     private String codigo;
     private String descripcion;
@@ -12,16 +12,20 @@ public abstract class OrdenEnvio {
     public OrdenEnvio() {
     }
 
-    public OrdenEnvio(int id, String codigo, String descripcion, int cantidadEnvios, String estado, int remitenteId) {
+    public OrdenEnvio(int id, String codigo, String descripcion, int cantidadEnvios,
+                      String estado, int remitenteId, Remitente remitente) {
         this.id = id;
         this.codigo = codigo;
         this.descripcion = descripcion;
         this.cantidadEnvios = cantidadEnvios;
         this.estado = estado;
         this.remitenteId = remitenteId;
+        this.remitente = remitente;
     }
 
     public abstract String getTipoEnvio();
+
+    public abstract int calcularValor();
 
     public int getId() {
         return id;
@@ -77,5 +81,10 @@ public abstract class OrdenEnvio {
 
     public void setRemitente(Remitente remitente) {
         this.remitente = remitente;
+    }
+
+    @Override
+    public String toString() {
+        return codigo + " - " + descripcion;
     }
 }

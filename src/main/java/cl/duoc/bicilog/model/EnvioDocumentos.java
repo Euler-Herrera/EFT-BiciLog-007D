@@ -5,11 +5,13 @@ public class EnvioDocumentos extends OrdenEnvio {
     private String prioridad;
 
     public EnvioDocumentos() {
+        super();
     }
 
     public EnvioDocumentos(int id, String codigo, String descripcion, int cantidadEnvios,
-                           String estado, int remitenteId, int kilometros, String prioridad) {
-        super(id, codigo, descripcion, cantidadEnvios, estado, remitenteId);
+                           String estado, int remitenteId, Remitente remitente,
+                           int kilometros, String prioridad) {
+        super(id, codigo, descripcion, cantidadEnvios, estado, remitenteId, remitente);
         this.kilometros = kilometros;
         this.prioridad = prioridad;
     }
@@ -17,6 +19,20 @@ public class EnvioDocumentos extends OrdenEnvio {
     @Override
     public String getTipoEnvio() {
         return "EnvioDocumentos";
+    }
+
+    @Override
+    public int calcularValor() {
+        int tarifaKm = "urgente".equalsIgnoreCase(prioridad) ? 150 : 50;
+        return getCantidadEnvios() * kilometros * tarifaKm;
+    }
+
+    @Override
+    public String obtenerResumen() {
+        return getCodigo() + " [Documentos] - " + getDescripcion()
+                + " | Cant: " + getCantidadEnvios()
+                + " | Dist: " + kilometros + " km (" + prioridad + ")"
+                + " | Total: $" + calcularValor();
     }
 
     public int getKilometros() {
