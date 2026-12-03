@@ -11,6 +11,7 @@ import java.util.List;
 
 public class OrdenEnvioRepository {
     private static final int MAX_ORDENES_POR_REMITENTE = 5;
+    private static final String REGEX_CODIGO_ENVIO = "^ENV-\\d{4}$";
     private final OrdenEnvioDAO ordenEnvioDAO;
 
     public OrdenEnvioRepository() {
@@ -64,13 +65,21 @@ public class OrdenEnvioRepository {
             throw new IllegalArgumentException("La orden de envío no puede ser nula.");
         }
         if (orden.getCodigo() == null || orden.getCodigo().trim().isEmpty()) {
-            throw new IllegalArgumentException("El código de la orden es obligatorio (ej: ENV-0003).");
+            throw new IllegalArgumentException("El código de la orden es obligatorio (ej: ENV-0001).");
         }
+
+        orden.setCodigo(orden.getCodigo().trim().toUpperCase());
+        if (!orden.getCodigo().matches(REGEX_CODIGO_ENVIO)) {
+            throw new IllegalArgumentException("El código debe tener el formato ENV- seguido de 4 dígitos (ej: ENV-0001).");
+        }
+
         if (orden.getDescripcion() == null || orden.getDescripcion().trim().isEmpty()) {
             throw new IllegalArgumentException("La descripción de la orden es obligatoria.");
         }
-        if (orden.getCantidadEnvios() <= 0) {
-            throw new IllegalArgumentException("La cantidad de envíos debe ser mayor a 0.");
+        orden.setDescripcion(orden.getDescripcion().trim());
+
+        if (orden.getCantidadEnvios() < 1 || orden.getCantidadEnvios() > 100) {
+            throw new IllegalArgumentException("La cantidad de envíos debe estar entre 1 y 100.");
         }
         if (orden.getRemitenteId() <= 0) {
             throw new IllegalArgumentException("Debe seleccionar un remitente válido.");
@@ -82,9 +91,6 @@ public class OrdenEnvioRepository {
             throw new IllegalArgumentException("El estado debe ser Pendiente, En proceso o Finalizada.");
         }
 
-        orden.setCodigo(orden.getCodigo().trim().toUpperCase());
-        orden.setDescripcion(orden.getDescripcion().trim());
-
         if (esNueva) {
             OrdenEnvio existente = ordenEnvioDAO.buscarPorCodigo(orden.getCodigo());
             if (existente != null) {
@@ -93,8 +99,8 @@ public class OrdenEnvioRepository {
         }
 
         if (orden instanceof EnvioDocumentos doc) {
-            if (doc.getKilometros() <= 0) {
-                throw new IllegalArgumentException("Los kilómetros deben ser mayores a 0.");
+            if (doc.getKilometros() < 1 || doc.getKilometros() > 500) {
+                throw new IllegalArgumentException("Los kilómetros deben estar entre 1 y 500.");
             }
             if (doc.getPrioridad() == null ||
                     (!doc.getPrioridad().equalsIgnoreCase("normal") &&
