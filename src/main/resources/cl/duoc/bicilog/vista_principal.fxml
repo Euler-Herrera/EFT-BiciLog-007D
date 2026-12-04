@@ -14,11 +14,11 @@
     <top>
         <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #ffffff; -fx-border-color: #dce1e7; -fx-border-width: 0 0 1 0;">
             <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
-            <Label text="BiciLog - Gestión de Envíos Urbanos (G08)" styleClass="titulo-principal"/>
+            <Label text="BiciLog - Gestión de Envíos Urbanos (007D)" styleClass="titulo-principal"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label text="Filtrar por estado:"/>
             <ComboBox fx:id="cmbFiltroEstado" prefWidth="150"/>
-            <TextField fx:id="txtBuscar" promptText="Buscar por código o descripción..." prefWidth="230"/>
+            <TextField fx:id="txtBuscar" promptText="Buscar por código o remitente..." prefWidth="230"/>
         </HBox>
     </top>
 
@@ -90,7 +90,7 @@
                         </columnConstraints>
 
                         <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                        <TextField fx:id="txtCodigoRemitente" promptText="Ej: REM-003" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <TextField fx:id="txtCodigoRemitente" promptText="Ej: ENT-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
                         <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtNombreRemitente" promptText="Nombre o empresa" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
