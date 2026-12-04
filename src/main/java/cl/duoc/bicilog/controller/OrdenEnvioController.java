@@ -101,19 +101,25 @@ public class OrdenEnvioController {
         lblKilometros.setManaged(esDocumento);
         txtKilometros.setVisible(esDocumento);
         txtKilometros.setManaged(esDocumento);
+        txtKilometros.setDisable(!esDocumento);
+
         lblPrioridad.setVisible(esDocumento);
         lblPrioridad.setManaged(esDocumento);
         cmbPrioridad.setVisible(esDocumento);
         cmbPrioridad.setManaged(esDocumento);
+        cmbPrioridad.setDisable(!esDocumento);
 
         lblTamano.setVisible(!esDocumento);
         lblTamano.setManaged(!esDocumento);
         cmbTamano.setVisible(!esDocumento);
         cmbTamano.setManaged(!esDocumento);
+        cmbTamano.setDisable(esDocumento);
+
         lblProteccion.setVisible(!esDocumento);
         lblProteccion.setManaged(!esDocumento);
         cmbProteccion.setVisible(!esDocumento);
         cmbProteccion.setManaged(!esDocumento);
+        cmbProteccion.setDisable(esDocumento);
     }
 
     private void configurarTabla() {
@@ -171,9 +177,11 @@ public class OrdenEnvioController {
         listaFiltrada.setPredicate(orden -> {
             boolean coincideEstado = "Todos".equals(estadoFiltro) || estadoFiltro == null
                     || estadoFiltro.equals(orden.getEstado());
+            String nombreRemitente = orden.getRemitente() != null && orden.getRemitente().getNombre() != null
+                    ? orden.getRemitente().getNombre().toLowerCase() : "";
             boolean coincideTexto = texto.isEmpty()
                     || orden.getCodigo().toLowerCase().contains(texto)
-                    || orden.getDescripcion().toLowerCase().contains(texto);
+                    || nombreRemitente.contains(texto);
             return coincideEstado && coincideTexto;
         });
     }
@@ -199,8 +207,10 @@ public class OrdenEnvioController {
         }
     }
 
+    //CARGAR ORDEN DE FORMULARIO (editada)
     private void cargarOrdenEnFormulario(OrdenEnvio orden) {
         txtCodigoOrden.setText(orden.getCodigo());
+        txtCodigoOrden.setDisable(true); // RF4: código inmutable al editar
         txtDescripcion.setText(orden.getDescripcion());
         txtCantidad.setText(String.valueOf(orden.getCantidadEnvios()));
         cmbEstado.setValue(orden.getEstado());
@@ -224,6 +234,7 @@ public class OrdenEnvioController {
             cmbProteccion.setValue(paq.getProteccion());
         }
     }
+
 
     private OrdenEnvio construirOrdenDesdeFormulario(int idExistente) {
         String codigo = txtCodigoOrden.getText();
