@@ -27,9 +27,9 @@ CREATE TABLE orden_envio (
 );
 
 INSERT INTO remitente (codigo, nombre, correo) VALUES
-                                                   ('REM-001', 'Editorial Andina', 'despachos@andina.cl'),
-                                                   ('REM-002', 'Taller CicloSur', 'logistica@ciclosur.cl');
+                                                   ('ENT-0001', 'Editorial Andina', 'despachos@andina.cl'),
+                                                   ('ENT-0002', 'Taller CicloSur', 'logistica@ciclosur.cl');
 
 INSERT INTO orden_envio (codigo, tipo_envio, descripcion, cantidad_envios, estado, remitente_id, kilometros, prioridad, tamano, proteccion) VALUES
                                                                                                                                                 ('ENV-0001', 'EnvioDocumentos', 'Contratos firmados notaría', 2, 'Pendiente', 1, 8, 'urgente', NULL, NULL),
-                                                                                                                                                ('ENV-0002', 'EnvioPaquete', 'Repuestos de freno en caja', 3, 'En proceso', 2, NULL, NULL, 'mediano', 'reforzada');
+                                                                                                                                                ('ENV-0002', 'EnvioPaquete', 'Repuestos de freno en caja', 3, 'En proceso', 2, NULL, NULL, 'mediano', 'reforzada');                                                                                                                    ('ENV-0002', 'EnvioPaquete', 'Repuestos de freno en caja', 3, 'En proceso', 2, NULL, NULL, 'mediano', 'reforzada');

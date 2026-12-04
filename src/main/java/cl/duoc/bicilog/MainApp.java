@@ -12,7 +12,7 @@ public class MainApp extends Application {
         // Carga la vista principal FXML y aplica los estilos CSS (I1, I2, I3)
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/bicilog/vista_principal.fxml"));
         Scene scene = new Scene(loader.load(), 1150, 720);
-        stage.setTitle("BiciLog - Sistema de Gestión de Envíos Urbanos (G08)");
+        stage.setTitle("BiciLog - Sistema de Gestión de Envíos Urbanos (007D)");
         stage.setScene(scene);
         stage.show();
     }

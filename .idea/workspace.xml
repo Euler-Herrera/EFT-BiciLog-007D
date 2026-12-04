@@ -4,11 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ad3ab71-0746-4f9f-a333-a110208b9d96" name="Changes" comment="feat: implementar capa repository con validaciones y regla R2">
+    <list default="true" id="3ad3ab71-0746-4f9f-a333-a110208b9d96" name="Changes" comment="feat: validar formatos ENV/ENT, rangos 1-100 y 1-500, y filtros RF3/RF4/RF6">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/controller/OrdenEnvioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/controller/OrdenEnvioController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/repository/OrdenEnvioRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/repository/OrdenEnvioRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/repository/RemitenteRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/repository/RemitenteRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/script.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql/script.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/MainApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/bicilog/MainApp.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -139,7 +138,8 @@
     <MESSAGE value="feat: implementar clases del modelo, herencia y contrato Resumible" />
     <MESSAGE value="feat: agregar ConexionDB, interfaces DAO e implementaciones JDBC" />
     <MESSAGE value="feat: implementar capa repository con validaciones y regla R2" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: implementar capa repository con validaciones y regla R2" />
+    <MESSAGE value="feat: validar formatos ENV/ENT, rangos 1-100 y 1-500, y filtros RF3/RF4/RF6" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: validar formatos ENV/ENT, rangos 1-100 y 1-500, y filtros RF3/RF4/RF6" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
