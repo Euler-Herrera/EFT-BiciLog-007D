@@ -147,11 +147,10 @@ flowchart LR
     C2 --> REP
     REP --> MOD
     REP --> IDAO
-    MDAO ..|> IDAO
+    MDAO -. implementa .-> IDAO
     MDAO --> CON
     CON <--> DB
 ```
-
 ### Diagrama de clases del dominio
 
 ```mermaid
