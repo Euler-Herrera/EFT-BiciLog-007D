@@ -10,7 +10,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON bicilog_db.* TO 'alumno_java'@'localhost
 FLUSH PRIVILEGES;
 
 -- ============================================================================
--- 1. Tabla remitente (Entidad relacionada - C4)
+-- 1. Tabla remitente
 -- ============================================================================
 CREATE TABLE remitente
 (
