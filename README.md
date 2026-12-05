@@ -231,21 +231,6 @@ classDiagram
 - **Apache Maven 3.9+**
 - **MySQL Server 8.0+** (con el script `database/bicilog.sql` ejecutado previamente)
 
-### Pasos de ejecución
-
-1. **Preparar la base de datos:** Ejecutar `database/bicilog.sql` en MySQL Workbench o cliente MySQL para crear la base `bicilog_db`, el usuario `alumno_java`, las tablas y los datos iniciales de prueba.
-2. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/Euler-Herrera/EFT-BiciLog-007D.git](https://github.com/Euler-Herrera/EFT-BiciLog-007D.git)
-   cd EFT-BiciLog-007D
-   ```
-3. **Compilar y ejecutar con Maven:**
-   ```bash
-   mvn clean javafx:run
-   ```
-
----
-
 ## Estructura del repositorio
 
 ```text
