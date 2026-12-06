@@ -1,11 +1,8 @@
 package database;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-
 public final class ConexionMySQL {
-
     private static final String URL =
             "jdbc:mysql://localhost:3306/bicilog_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago";
     private static final String USUARIO = "alumno_java";
@@ -13,11 +10,9 @@ public final class ConexionMySQL {
 
     private ConexionMySQL() {
     }
-
     public static Connection obtenerConexion() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
-
     public static void cerrarConexion(Connection conexion) {
         if (conexion != null) {
             try {
