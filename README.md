@@ -9,8 +9,7 @@ Aplicación de escritorio desarrollada en Java 21 y JavaFX, con arquitectura Mod
 ![Maven](https://img.shields.io/badge/Maven-build-0F172A)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-0284C7)
 
-> Proyecto académico de **DSY1102 – Programación Orientada a Objetos** (Evaluación Final Transversal 2026-2, sección 007D).
-> Todos los datos son ficticios y la aplicación funciona de forma local, sin servicios externos.
+> Proyecto académico de **DSY1102 – Programación Orientada a Objetos**
 
 ---
 
