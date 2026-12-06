@@ -8,19 +8,19 @@ import java.util.Optional;
 
 public interface OrdenEnvioDAO {
 
-    List<OrdenEnvio> ListarTodas() throws PersistenciaExcepcion;
+    List<OrdenEnvio> listarTodas() throws PersistenciaException;
 
-    Optional<OrdenEnvio> buscarPorCodigo(String codigo) throws PersistenciaExcepcion;
+    Optional<OrdenEnvio> buscarPorCodigo(String codigo) throws PersistenciaException;
 
-    boolean existeCodigo(String codigo) throws PersistenciaExcepcion;
+    boolean existeCodigo(String codigo) throws PersistenciaException;
 
-    int contarPorRemitente(String remitenteCodigo)throws PersistenciaExcepcion;
+    int contarPorRemitente(String remitenteCodigo) throws PersistenciaException;
 
-    boolean insertar(OrdenEnvio orden) throws  PersistenciaExcepcion;
+    boolean insertar(OrdenEnvio orden) throws PersistenciaException;
 
-    boolean insetarConNuevoRemitente(OrdenEnvio orden,Remitente nuevoRemitente) throws PersistenciaExcepcion;
+    boolean insertarConNuevoRemitente(OrdenEnvio orden, Remitente nuevoRemitente) throws PersistenciaException;
 
-    boolean actualizar(OrdenEnvio orden) throws PersistenciaExcepcion;
+    boolean actualizar(OrdenEnvio orden) throws PersistenciaException;
 
-    boolean eliminar(String codigo) throws PersistenciaExcepcion;
+    boolean eliminar(String codigo) throws PersistenciaException;
 }

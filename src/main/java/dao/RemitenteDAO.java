@@ -7,8 +7,11 @@ import java.util.Optional;
 
 public interface RemitenteDAO {
 
-    List<Remitente> ListarTodos() throws PersistenciaExcepcion;
-    Optional<Remitente> buscarPorCodigo(String codigo) throws PersistenciaExcepcion;
-    boolean existeCodigo(String codigo) throws PersistenciaExcepcion;
-    boolean insertar(Remitente remitente) throws PersistenciaExcepcion;
+    List<Remitente> listarTodos() throws PersistenciaException;
+
+    Optional<Remitente> buscarPorCodigo(String codigo) throws PersistenciaException;
+
+    boolean existeCodigo(String codigo) throws PersistenciaException;
+
+    boolean insertar(Remitente remitente) throws PersistenciaException;
 }
