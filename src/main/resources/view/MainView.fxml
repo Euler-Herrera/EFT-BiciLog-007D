@@ -9,15 +9,15 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="header-bar">
             <VBox spacing="2.0">
-                <Label styleClass="header-title" text="BiciLog · Gestión de Envíos en Bicicleta"/>
+                <Label styleClass="header-title" text="BiciLog Sistema de Envíos en Bicicleta"/>
                 <Label styleClass="header-subtitle"
-                       text="Control de solicitudes de documentos y paquetes (DSY1102 - Sección 007D)"/>
+                       text="Control de solicitudes de documentos y paquetes"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
             <HBox alignment="CENTER" spacing="6.0">
-                <Label styleClass="badge-pendiente" text="Pendiente"/>
+                <Label styleClass="badge-pendiente" text="En espera"/>
                 <Label styleClass="badge-proceso" text="En proceso"/>
-                <Label styleClass="badge-finalizada" text="Finalizada"/>
+                <Label styleClass="badge-finalizada" text="Ejecutado"/>
             </HBox>
         </HBox>
     </top>

@@ -1,218 +1,338 @@
-
 .root {
-    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-family: "Inter", "Segoe UI", "Cantarell", "Noto Sans", sans-serif;
     -fx-font-size: 13px;
-    -fx-background-color: #F8FAFC;
-    -fx-text-fill: #0F172A;
+    -fx-background-color: #FAF8F5;
+    -fx-text-fill: #1C1917;
+    -fx-focus-color: #9A7B4F;
+    -fx-faint-focus-color: rgba(154, 123, 79, 0.14);
 }
 
-.header-bar {
-    -fx-background-color: linear-gradient(to right, #0F2942, #1E3A5F);
-    -fx-padding: 16 24 16 24;
-    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.18), 8, 0, 0, 2);
+.label {
+    -fx-text-fill: #292524;
 }
 
-.header-title {
-    -fx-font-size: 21px;
+/* ==========================================================================
+   Encabezado
+   ========================================================================== */
+.header-panel,
+.top-bar {
+    -fx-background-color: #FAF8F5;
+    -fx-padding: 18 26 16 26;
+    -fx-border-color: #E6E1D8;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title,
+.titulo-principal {
+    -fx-font-family: "Georgia", "Liberation Serif", "Times New Roman", serif;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
-    -fx-text-fill: #FFFFFF;
+    -fx-text-fill: #1C1917;
 }
 
-.header-subtitle {
-    -fx-font-size: 12.5px;
-    -fx-text-fill: #CBD5E1;
+.header-subtitle,
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #78716C;
 }
 
-.card-panel {
+/* ==========================================================================
+   Barra de Herramientas y Tarjetas de Formulario
+   ========================================================================== */
+.toolbar-panel,
+.barra-herramientas {
+    -fx-background-color: #FAF8F5;
+    -fx-padding: 14 26 12 26;
+}
+
+.form-card,
+.seccion-formulario {
     -fx-background-color: #FFFFFF;
-    -fx-background-radius: 8;
-    -fx-border-color: #E2E8F0;
-    -fx-border-radius: 8;
-    -fx-padding: 16;
-    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.05), 6, 0, 0, 2);
+    -fx-background-radius: 10;
+    -fx-border-color: #E6E1D8;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 18 20 18 20;
+    -fx-effect: dropshadow(gaussian, rgba(28, 25, 23, 0.04), 10, 0, 0, 2);
 }
 
-.section-title {
-    -fx-font-size: 14px;
+.section-title,
+.titulo-seccion {
+    -fx-font-family: "Georgia", "Liberation Serif", serif;
+    -fx-font-size: 14.5px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1E3A5F;
+    -fx-text-fill: #1C1917;
 }
 
-.text-field, .combo-box {
+/* ==========================================================================
+   Campos de Texto, Combos, Spinners y RadioButtons
+   ========================================================================== */
+.text-field {
     -fx-background-color: #FFFFFF;
-    -fx-border-color: #CBD5E1;
-    -fx-border-radius: 5;
-    -fx-background-radius: 5;
-    -fx-padding: 6 10 6 10;
+    -fx-background-radius: 6;
+    -fx-border-color: #D6CFC2;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: #1C1917;
+    -fx-prompt-text-fill: #8C8275;
 }
 
-.text-field:focused, .combo-box:focused {
-    -fx-border-color: #EA580C;
+.text-field:focused {
+    -fx-border-color: #9A7B4F;
     -fx-border-width: 1.5;
 }
 
-.text-field:disabled, .combo-box:disabled {
-    -fx-opacity: 0.55;
-    -fx-background-color: #F1F5F9;
+.text-field:disabled {
+    -fx-background-color: #F4F1EA;
+    -fx-text-fill: #78716C;
+    -fx-opacity: 1.0;
 }
 
-.btn-primary {
-    -fx-background-color: #EA580C;
-    -fx-text-fill: #FFFFFF;
-    -fx-font-weight: bold;
+.combo-box,
+.spinner {
+    -fx-background-color: #FFFFFF;
     -fx-background-radius: 6;
+    -fx-border-color: #D6CFC2;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.combo-box:focused,
+.spinner:focused {
+    -fx-border-color: #9A7B4F;
+    -fx-border-width: 1.5;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #1C1917;
+    -fx-padding: 6 10 6 10;
+}
+
+.spinner .text-field {
+    -fx-border-width: 0;
+    -fx-background-radius: 6 0 0 6;
+}
+
+.radio-button {
+    -fx-text-fill: #292524;
+    -fx-cursor: hand;
+}
+
+.radio-button .radio {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #A8A29E;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+}
+
+.radio-button:selected .radio {
+    -fx-border-color: #1C1917;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: #9A7B4F;
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1C1917;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-background-radius: 6;
+    -fx-border-color: #D6CFC2;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
     -fx-padding: 8 16 8 16;
     -fx-cursor: hand;
 }
 
-.btn-primary:hover {
-    -fx-background-color: #C2410C;
+.button:hover {
+    -fx-background-color: #F5F2EB;
+    -fx-border-color: #B8AFA0;
 }
 
-.btn-secondary {
-    -fx-background-color: #E2E8F0;
-    -fx-text-fill: #1E293B;
-    -fx-font-weight: bold;
-    -fx-background-radius: 6;
-    -fx-padding: 8 14 8 14;
-    -fx-cursor: hand;
+.button:pressed {
+    -fx-background-color: #EBE5D8;
 }
 
-.btn-secondary:hover {
-    -fx-background-color: #CBD5E1;
+/* Botón Principal (Espresso Profundo) */
+.btn-primary,
+.boton-primario {
+    -fx-background-color: #1C1917;
+    -fx-text-fill: #FAF8F5;
+    -fx-border-color: #1C1917;
 }
 
-.btn-danger {
-    -fx-background-color: #DC2626;
-    -fx-text-fill: #FFFFFF;
-    -fx-font-weight: bold;
-    -fx-background-radius: 6;
-    -fx-padding: 8 14 8 14;
-    -fx-cursor: hand;
+.btn-primary:hover,
+.boton-primario:hover {
+    -fx-background-color: #332E2A;
+    -fx-border-color: #332E2A;
 }
 
-.btn-danger:hover {
-    -fx-background-color: #B91C1C;
+.btn-primary:pressed,
+.boton-primario:pressed {
+    -fx-background-color: #0F0E0D;
+    -fx-border-color: #0F0E0D;
 }
 
+/* Botón Secundario */
+.btn-secondary,
+.boton-secundario {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1C1917;
+    -fx-border-color: #D6CFC2;
+}
+
+/* Botón Eliminar (Palo de Rosa y Borgoña Suave) */
+.btn-danger,
+.boton-peligro {
+    -fx-background-color: #FDF8F8;
+    -fx-text-fill: #8B3A3A;
+    -fx-border-color: #D8BABA;
+}
+
+.btn-danger:hover,
+.boton-peligro:hover {
+    -fx-background-color: #F9EEEE;
+    -fx-border-color: #C49A9A;
+}
+
+/* ==========================================================================
+   Tabla de Solicitudes
+   ========================================================================== */
 .table-view {
     -fx-background-color: #FFFFFF;
-    -fx-border-color: #CBD5E1;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
+    -fx-background-radius: 10;
+    -fx-border-color: #E6E1D8;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 6 12 10 12;
+    -fx-effect: dropshadow(gaussian, rgba(28, 25, 23, 0.04), 12, 0, 0, 3);
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #1E3A5F;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E6E1D8 transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
-.table-view .column-header, .table-view .filler {
+.table-view .column-header {
     -fx-background-color: transparent;
-    -fx-size: 36px;
+    -fx-padding: 12 12 12 12;
+    -fx-border-color: transparent;
 }
 
 .table-view .column-header .label {
-    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 11.5px;
     -fx-font-weight: bold;
+    -fx-text-fill: #57534E;
+    -fx-alignment: CENTER-LEFT;
 }
 
 .table-row-cell {
-    -fx-cell-size: 34px;
-    -fx-border-color: transparent transparent #E2E8F0 transparent;
-}
-
-/* Variante I2: Estilo distinto por estado en filas */
-.table-row-cell.fila-pendiente {
-    -fx-background-color: #FEF3C7;
-}
-
-.table-row-cell.fila-pendiente .text {
-    -fx-fill: #92400E;
-    -fx-font-weight: bold;
-}
-
-.table-row-cell.fila-proceso {
-    -fx-background-color: #E0F2FE;
-}
-
-.table-row-cell.fila-proceso .text {
-    -fx-fill: #075985;
-    -fx-font-weight: bold;
-}
-
-.table-row-cell.fila-finalizada {
-    -fx-background-color: #DCFCE7;
-}
-
-.table-row-cell.fila-finalizada .text {
-    -fx-fill: #166534;
-    -fx-font-weight: bold;
-}
-
-.table-row-cell:selected {
-    -fx-background-color: #0F2942;
-}
-
-.table-row-cell:selected .text {
-    -fx-fill: #FFFFFF;
-}
-
-.badge-pendiente {
-    -fx-background-color: #FEF3C7;
-    -fx-text-fill: #92400E;
-    -fx-border-color: #F59E0B;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 3 8 3 8;
-    -fx-font-weight: bold;
-    -fx-font-size: 11.5px;
-}
-
-.badge-proceso {
-    -fx-background-color: #E0F2FE;
-    -fx-text-fill: #075985;
-    -fx-border-color: #0284C7;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 3 8 3 8;
-    -fx-font-weight: bold;
-    -fx-font-size: 11.5px;
-}
-
-.badge-finalizada {
-    -fx-background-color: #DCFCE7;
-    -fx-text-fill: #166534;
-    -fx-border-color: #16A34A;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 3 8 3 8;
-    -fx-font-weight: bold;
-    -fx-font-size: 11.5px;
-}
-
-.footer-bar {
+    -fx-cell-size: 40px;
     -fx-background-color: #FFFFFF;
-    -fx-border-color: #E2E8F0;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-padding: 10 16 10 16;
+    -fx-border-color: transparent transparent #EFECE6 transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
-.total-label {
-    -fx-font-size: 14px;
+.table-cell {
+    -fx-padding: 0 12 0 12;
+    -fx-alignment: CENTER-LEFT;
+    -fx-text-fill: #1C1917;
+    -fx-font-size: 13px;
+    -fx-border-color: transparent;
+}
+
+/* --- Variante I2: Tintes Editoriales con Barra Lateral de Acento --- */
+.table-row-cell.estado-pendiente,
+.table-row-cell.fila-pendiente {
+    -fx-background-color: #F6EFE0;
+    -fx-border-color: transparent transparent #E6DEC8 #9A7B4F;
+    -fx-border-width: 0 0 1 4;
+}
+
+.table-row-cell.estado-pendiente .table-cell,
+.table-row-cell.fila-pendiente .table-cell {
+    -fx-text-fill: #3D311C;
+}
+
+.table-row-cell.estado-en-proceso,
+.table-row-cell.estado-proceso,
+.table-row-cell.fila-en-proceso {
+    -fx-background-color: #EAEFF4;
+    -fx-border-color: transparent transparent #D8E0E8 #5B6E82;
+    -fx-border-width: 0 0 1 4;
+}
+
+.table-row-cell.estado-en-proceso .table-cell,
+.table-row-cell.estado-proceso .table-cell,
+.table-row-cell.fila-en-proceso .table-cell {
+    -fx-text-fill: #1E293B;
+}
+
+.table-row-cell.estado-finalizada,
+.table-row-cell.fila-finalizada {
+    -fx-background-color: #E7F0EA;
+    -fx-border-color: transparent transparent #D3E2D8 #4A725B;
+    -fx-border-width: 0 0 1 4;
+}
+
+.table-row-cell.estado-finalizada .table-cell,
+.table-row-cell.fila-finalizada .table-cell {
+    -fx-text-fill: #1B3326;
+}
+
+/* Selección de fila activa */
+.table-row-cell:selected {
+    -fx-background-color: #EFE8D8;
+    -fx-border-color: transparent transparent #D6C9AE #1C1917;
+    -fx-border-width: 0 0 1 4;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #1C1917;
     -fx-font-weight: bold;
-    -fx-text-fill: #EA580C;
 }
 
-.dialog-pane {
-    -fx-background-color: #F8FAFC;
+/* ==========================================================================
+   Panel Inferior de Resumen Polimórfico
+   ========================================================================== */
+.summary-panel,
+.panel-resumen {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #E6E1D8 #E6E1D8 #E6E1D8 #B89758;
+    -fx-border-radius: 8;
+    -fx-border-width: 1 1 1 4;
+    -fx-padding: 13 18 13 18;
+    -fx-effect: dropshadow(gaussian, rgba(28, 25, 23, 0.03), 8, 0, 0, 2);
 }
 
-.dialog-pane .header-panel {
-    -fx-background-color: #0F2942;
-}
-
-.dialog-pane .header-panel .label {
-    -fx-text-fill: #FFFFFF;
+.summary-label,
+.label-resumen {
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
+    -fx-text-fill: #292524;
+}
+
+/* ==========================================================================
+   Barras de Desplazamiento Discretas
+   ========================================================================== */
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #D6CFC2;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #A89F91;
 }
