@@ -10,218 +10,220 @@ import javafx.stage.Stage;
 import model.*;
 import repository.OrdenEnvioRepository;
 
-import java.util.Objects;
+import java.util.List;
 
 public class FormularioOrdenController {
 
-    private static final String RUTA_CSS = "/css/estilos.css";
-    private static final String TIPO_DOCUMENTOS = "EnvioDocumentos";
-    private static final String TIPO_PAQUETE = "EnvioPaquete";
+    @FXML private Label lblTituloFormulario;
+    @FXML private Label lblSubtituloFormulario;
+    @FXML private Label lblTituloDetalle;
 
-    @FXML
-    private Label lblTituloFormulario;
-    @FXML
-    private ToggleGroup grupoRemitente;
-    @FXML
-    private RadioButton rbRemitenteExistente;
-    @FXML
-    private RadioButton rbRemitenteNuevo;
-    @FXML
-    private ComboBox<Remitente> cmbRemitente;
-    @FXML
-    private GridPane panelNuevoRemitente;
-    @FXML
-    private TextField txtRemCodigo;
-    @FXML
-    private TextField txtRemNombre;
-    @FXML
-    private TextField txtRemCorreo;
-    @FXML
-    private TextField txtCodigo;
-    @FXML
-    private TextField txtDescripcion;
-    @FXML
-    private TextField txtCantidad;
-    @FXML
-    private ComboBox<String> cmbEstado;
-    @FXML
-    private ComboBox<String> cmbTipo;
-    @FXML
-    private VBox boxDocumentos;
-    @FXML
-    private TextField txtKilometros;
-    @FXML
-    private ComboBox<String> cmbPrioridad;
-    @FXML
-    private VBox boxPaquete;
-    @FXML
-    private ComboBox<String> cmbTamano;
-    @FXML
-    private ComboBox<String> cmbProteccion;
+    @FXML private TextField txtCodigo;
+    @FXML private ToggleGroup tgTipoEnvio;
+    @FXML private RadioButton rbDocumentos;
+    @FXML private RadioButton rbPaquete;
+    @FXML private TextField txtDescripcion;
+    @FXML private Spinner<Integer> spnCantidad;
+    @FXML private ComboBox<String> cmbEstado;
+
+    @FXML private ToggleGroup tgModoRemitente;
+    @FXML private RadioButton rbRemitenteExistente;
+    @FXML private RadioButton rbNuevoRemitente;
+    @FXML private VBox boxRemitenteExistente;
+    @FXML private ComboBox<Remitente> cmbRemitente;
+    @FXML private GridPane gridNuevoRemitente;
+    @FXML private TextField txtCodigoRemitente;
+    @FXML private TextField txtNombreRemitente;
+    @FXML private TextField txtCorreoRemitente;
+
+    @FXML private GridPane gridDocumentos;
+    @FXML private Spinner<Integer> spnKilometros;
+    @FXML private ComboBox<String> cmbPrioridad;
+
+    @FXML private GridPane gridPaquete;
+    @FXML private ComboBox<String> cmbTamano;
+    @FXML private ComboBox<String> cmbProteccion;
+
+    @FXML private Button btnCancelar;
+    @FXML private Button btnGuardar;
 
     private OrdenEnvioRepository repository;
-    private boolean modoEdicion = false;
-    private String codigoRemitenteOriginal;
+    private OrdenEnvio ordenEnEdicion;
     private boolean guardadoExitoso = false;
 
     @FXML
     public void initialize() {
-        cmbEstado.setItems(FXCollections.observableArrayList(
-                OrdenEnvio.ESTADO_PENDIENTE,
-                OrdenEnvio.ESTADO_EN_PROCESO,
-                OrdenEnvio.ESTADO_FINALIZADA
-        ));
-        cmbEstado.setValue(OrdenEnvio.ESTADO_PENDIENTE);
-        cmbEstado.setDisable(true);
-
-        cmbTipo.setItems(FXCollections.observableArrayList(TIPO_DOCUMENTOS, TIPO_PAQUETE));
-        cmbPrioridad.setItems(FXCollections.observableArrayList(
-                EnvioDocumentos.PRIORIDAD_NORMAL,
-                EnvioDocumentos.PRIORIDAD_URGENTE
-        ));
-        cmbPrioridad.setValue(EnvioDocumentos.PRIORIDAD_NORMAL);
-
-        cmbTamano.setItems(FXCollections.observableArrayList(
-                EnvioPaquete.TAMANO_PEQUENO,
-                EnvioPaquete.TAMANO_MEDIANO
-        ));
-        cmbTamano.setValue(EnvioPaquete.TAMANO_PEQUENO);
-
-        cmbProteccion.setItems(FXCollections.observableArrayList(
-                EnvioPaquete.PROTECCION_SIMPLE,
-                EnvioPaquete.PROTECCION_REFORZADA
-        ));
-        cmbProteccion.setValue(EnvioPaquete.PROTECCION_SIMPLE);
-
-        // RF6: Habilitar únicamente los campos propios del tipo seleccionado
-        cmbTipo.valueProperty().addListener((obs, oldVal, newVal) -> actualizarCamposPorTipo(newVal));
-        cmbTipo.setValue(TIPO_DOCUMENTOS);
-
-        // Alternar entre remitente existente y nuevo remitente
-        grupoRemitente.selectedToggleProperty().addListener((obs, oldT, newT) -> actualizarModoRemitente());
-        actualizarModoRemitente();
+        configurarControles();
+        configurarListeners();
     }
 
-    public void inicializarDatos(OrdenEnvioRepository repository, OrdenEnvio ordenAEditar) {
+    private void configurarControles() {
+        spnCantidad.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 1));
+        spnKilometros.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 150, 5));
+
+        cmbEstado.setItems(FXCollections.observableArrayList("Pendiente", "En proceso", "Finalizada"));
+        cmbEstado.getSelectionModel().selectFirst();
+
+        cmbPrioridad.setItems(FXCollections.observableArrayList("Normal", "Urgente", "Express"));
+        cmbPrioridad.getSelectionModel().selectFirst();
+
+        cmbTamano.setItems(FXCollections.observableArrayList("Pequeño", "Mediano", "Grande"));
+        cmbTamano.getSelectionModel().selectFirst();
+
+        cmbProteccion.setItems(FXCollections.observableArrayList("Estándar", "Reforzada", "Frágil"));
+        cmbProteccion.getSelectionModel().selectFirst();
+    }
+
+    private void configurarListeners() {
+        tgTipoEnvio.selectedToggleProperty().addListener((obs, oldVal, newVal) -> {
+            boolean esDocumentos = (newVal == rbDocumentos);
+            gridDocumentos.setVisible(esDocumentos);
+            gridDocumentos.setManaged(esDocumentos);
+            gridPaquete.setVisible(!esDocumentos);
+            gridPaquete.setManaged(!esDocumentos);
+            lblTituloDetalle.setText(esDocumentos
+                    ? "3. Detalles de Envío de Documentos"
+                    : "3. Detalles de Envío de Paquete");
+        });
+
+        tgModoRemitente.selectedToggleProperty().addListener((obs, oldVal, newVal) -> {
+            boolean esExistente = (newVal == rbRemitenteExistente);
+            boxRemitenteExistente.setVisible(esExistente);
+            boxRemitenteExistente.setManaged(esExistente);
+            gridNuevoRemitente.setVisible(!esExistente);
+            gridNuevoRemitente.setManaged(!esExistente);
+        });
+    }
+
+    public void inicializar(OrdenEnvioRepository repository, OrdenEnvio ordenEditar) {
         this.repository = repository;
-        cargarRemitentes();
+        this.ordenEnEdicion = ordenEditar;
 
-        if (ordenAEditar != null) {
-            this.modoEdicion = true;
-            this.codigoRemitenteOriginal = ordenAEditar.getRemitente().getCodigo();
-            lblTituloFormulario.setText("Editar Solicitud " + ordenAEditar.getCodigo());
-
-            // RF4: Código bloqueado al editar
-            txtCodigo.setText(ordenAEditar.getCodigo());
-            txtCodigo.setDisable(true);
-
-            rbRemitenteExistente.setSelected(true);
-            rbRemitenteNuevo.setDisable(true);
-            cmbRemitente.setValue(ordenAEditar.getRemitente());
-
-            txtDescripcion.setText(ordenAEditar.getDescripcion());
-            txtCantidad.setText(String.valueOf(ordenAEditar.getCantidadEnvios()));
-            cmbEstado.setDisable(false);
-            cmbEstado.setValue(ordenAEditar.getEstado());
-
-            if (ordenAEditar instanceof EnvioDocumentos doc) {
-                cmbTipo.setValue(TIPO_DOCUMENTOS);
-                txtKilometros.setText(String.valueOf(doc.getKilometros()));
-                cmbPrioridad.setValue(doc.getPrioridad());
-            } else if (ordenAEditar instanceof EnvioPaquete paq) {
-                cmbTipo.setValue(TIPO_PAQUETE);
-                cmbTamano.setValue(paq.getTamano());
-                cmbProteccion.setValue(paq.getProteccion());
-            }
-        } else {
-            this.modoEdicion = false;
-            cmbEstado.setValue(OrdenEnvio.ESTADO_PENDIENTE);
-            cmbEstado.setDisable(true);
-        }
-    }
-
-    private void cargarRemitentes() {
         try {
-            cmbRemitente.setItems(FXCollections.observableArrayList(repository.obtenerTodosLosRemitentes()));
+            List<Remitente> remitentes = repository.listarRemitentes();
+            cmbRemitente.setItems(FXCollections.observableArrayList(remitentes));
+
+            if (ordenEditar == null) {
+                lblTituloFormulario.setText("Nueva Solicitud de Envío");
+                lblSubtituloFormulario.setText("Complete los antecedentes operativos de la orden y su remitente");
+                txtCodigo.setText(repository.generarSiguienteCodigoOrden());
+                txtCodigoRemitente.setText(repository.generarSiguienteCodigoRemitente());
+                if (!remitentes.isEmpty()) {
+                    cmbRemitente.getSelectionModel().selectFirst();
+                } else {
+                    rbNuevoRemitente.setSelected(true);
+                }
+            } else {
+                cargarDatosEdicion(ordenEditar, remitentes);
+            }
         } catch (PersistenciaException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
-                    "No se pudieron cargar los remitentes existentes: " + e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", e.getMessage());
         }
     }
 
-    private void actualizarModoRemitente() {
-        boolean usarExistente = rbRemitenteExistente.isSelected();
-        cmbRemitente.setDisable(!usarExistente);
-        panelNuevoRemitente.setDisable(usarExistente);
-    }
+    private void cargarDatosEdicion(OrdenEnvio orden, List<Remitente> remitentes) throws PersistenciaException {
+        lblTituloFormulario.setText("Editar Solicitud " + orden.getCodigo());
+        lblSubtituloFormulario.setText("Modifique los datos de la solicitud seleccionada");
+        btnGuardar.setText("Actualizar Solicitud");
 
-    private void actualizarCamposPorTipo(String tipo) {
-        boolean esDocumentos = TIPO_DOCUMENTOS.equals(tipo);
-        boxDocumentos.setDisable(!esDocumentos);
-        boxPaquete.setDisable(esDocumentos);
+        txtCodigo.setText(orden.getCodigo());
+        txtDescripcion.setText(orden.getDescripcion());
+        spnCantidad.getValueFactory().setValue(orden.getCantidadEnvios());
+        cmbEstado.setValue(orden.getEstado());
+        txtCodigoRemitente.setText(repository.generarSiguienteCodigoRemitente());
+
+        rbRemitenteExistente.setSelected(true);
+        for (Remitente r : remitentes) {
+            if (r.getCodigo().equals(orden.getRemitente().getCodigo())) {
+                cmbRemitente.setValue(r);
+                break;
+            }
+        }
+
+        if (orden instanceof EnvioDocumentos doc) {
+            rbDocumentos.setSelected(true);
+            spnKilometros.getValueFactory().setValue(doc.getKilometros());
+            cmbPrioridad.setValue(doc.getPrioridad());
+        } else if (orden instanceof EnvioPaquete paq) {
+            rbPaquete.setSelected(true);
+            cmbTamano.setValue(paq.getTamano());
+            cmbProteccion.setValue(paq.getProteccion());
+        }
     }
 
     @FXML
     private void handleGuardar() {
         try {
-            boolean esNuevoRemitente = rbRemitenteNuevo.isSelected();
-            Remitente remitenteSeleccionado;
+            String codigo = txtCodigo.getText().trim();
+            String descripcion = txtDescripcion.getText().trim();
+            int cantidad = spnCantidad.getValue();
+            String estado = cmbEstado.getValue();
 
-            if (esNuevoRemitente) {
-                remitenteSeleccionado = new Remitente(
-                        txtRemCodigo.getText(),
-                        txtRemNombre.getText(),
-                        txtRemCorreo.getText()
+            Remitente remitente;
+            boolean crearRemitente = rbNuevoRemitente.isSelected();
+
+            if (crearRemitente) {
+                remitente = new Remitente(
+                        txtCodigoRemitente.getText().trim(),
+                        txtNombreRemitente.getText().trim(),
+                        txtCorreoRemitente.getText().trim()
                 );
             } else {
-                remitenteSeleccionado = cmbRemitente.getValue();
-                if (remitenteSeleccionado == null) {
+                remitente = cmbRemitente.getValue();
+                if (remitente == null) {
                     throw new ValidacionException("Debe seleccionar un remitente existente o registrar uno nuevo.");
                 }
             }
 
-            int cantidadEnvios = parsearEntero(txtCantidad.getText(), "La cantidad de envíos debe ser un número entero.");
-            String codigoOrden = txtCodigo.getText();
-            String descripcion = txtDescripcion.getText();
-            String estado = modoEdicion ? cmbEstado.getValue() : OrdenEnvio.ESTADO_PENDIENTE;
-            String tipo = cmbTipo.getValue();
-
-            OrdenEnvio ordenConstruida;
-            if (TIPO_DOCUMENTOS.equals(tipo)) {
-                int kilometros = parsearEntero(txtKilometros.getText(), "Los kilómetros deben ser un número entero.");
-                String prioridad = cmbPrioridad.getValue();
-                ordenConstruida = new EnvioDocumentos(
-                        codigoOrden, descripcion, cantidadEnvios, estado, remitenteSeleccionado, kilometros, prioridad
+            OrdenEnvio orden;
+            if (rbDocumentos.isSelected()) {
+                orden = new EnvioDocumentos(
+                        codigo,
+                        descripcion,
+                        cantidad,
+                        estado,
+                        remitente,
+                        spnKilometros.getValue(),
+                        cmbPrioridad.getValue()
                 );
             } else {
-                String tamano = cmbTamano.getValue();
-                String proteccion = cmbProteccion.getValue();
-                ordenConstruida = new EnvioPaquete(
-                        codigoOrden, descripcion, cantidadEnvios, estado, remitenteSeleccionado, tamano, proteccion
+                orden = new EnvioPaquete(
+                        codigo,
+                        descripcion,
+                        cantidad,
+                        estado,
+                        remitente,
+                        cmbTamano.getValue(),
+                        cmbProteccion.getValue()
                 );
             }
 
-            if (modoEdicion) {
-                repository.actualizarOrden(ordenConstruida, codigoRemitenteOriginal);
-            } else if (esNuevoRemitente) {
-                repository.registrarOrdenConNuevoRemitente(ordenConstruida, remitenteSeleccionado);
+            if (ordenEnEdicion == null) {
+                if (crearRemitente) {
+                    repository.guardarOrdenConNuevoRemitente(orden, remitente);
+                } else {
+                    repository.guardarOrden(orden);
+                }
             } else {
-                repository.registrarOrden(ordenConstruida);
+                if (crearRemitente) {
+                    repository.registrarNuevoRemitente(remitente);
+                }
+                repository.actualizarOrden(orden);
             }
 
-            this.guardadoExitoso = true;
+            guardadoExitoso = true;
             cerrarVentana();
 
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Validación de Datos", e.getMessage());
         } catch (PersistenciaException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de Persistencia MySQL", e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Persistencia", e.getMessage());
         }
     }
 
     @FXML
     private void handleCancelar() {
-        this.guardadoExitoso = false;
+        guardadoExitoso = false;
         cerrarVentana();
     }
 
@@ -229,30 +231,16 @@ public class FormularioOrdenController {
         return guardadoExitoso;
     }
 
-    private int parsearEntero(String texto, String mensajeError) throws ValidacionException {
-        if (texto == null || texto.trim().isEmpty()) {
-            throw new ValidacionException(mensajeError);
-        }
-        try {
-            return Integer.parseInt(texto.trim());
-        } catch (NumberFormatException e) {
-            throw new ValidacionException(mensajeError);
-        }
-    }
-
     private void cerrarVentana() {
-        Stage stage = (Stage) txtCodigo.getScene().getWindow();
+        Stage stage = (Stage) btnCancelar.getScene().getWindow();
         stage.close();
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titulo);
-        alert.setHeaderText(titulo);
+        alert.setHeaderText(null);
         alert.setContentText(mensaje);
-        alert.getDialogPane().getStylesheets().add(
-                Objects.requireNonNull(getClass().getResource(RUTA_CSS)).toExternalForm()
-        );
         alert.showAndWait();
     }
 }

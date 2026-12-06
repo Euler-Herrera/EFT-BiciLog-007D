@@ -229,7 +229,7 @@ public class MainController {
             Parent root = loader.load();
 
             FormularioOrdenController controller = loader.getController();
-            controller.inicializarDatos(repository, ordenAEditar);
+            controller.inicializar(repository, ordenAEditar);
 
             Stage modalStage = new Stage();
             modalStage.setTitle(ordenAEditar == null ? "Nueva Solicitud - BiciLog" : "Editar Solicitud - BiciLog");
