@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox prefWidth="580.0" spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.FormularioOrdenController">
+
+    <HBox alignment="CENTER_LEFT" styleClass="header-bar">
+        <Label fx:id="lblTituloFormulario" styleClass="header-title" text="Registrar Solicitud de Envío"/>
+    </HBox>
+
+    <VBox spacing="12.0">
+        <padding>
+            <Insets bottom="16.0" left="20.0" right="20.0" top="4.0"/>
+        </padding>
+
+        <VBox spacing="8.0" styleClass="card-panel">
+            <Label styleClass="section-title" text="1. Datos del Remitente (Máx. 5 solicitudes por entidad - R2)"/>
+            <HBox spacing="18.0">
+                <fx:define>
+                    <ToggleGroup fx:id="grupoRemitente"/>
+                </fx:define>
+                <RadioButton fx:id="rbRemitenteExistente" selected="true" text="Seleccionar remitente existente"
+                             toggleGroup="$grupoRemitente"/>
+                <RadioButton fx:id="rbRemitenteNuevo" text="Registrar nuevo remitente" toggleGroup="$grupoRemitente"/>
+            </HBox>
+
+            <ComboBox fx:id="cmbRemitente" maxWidth="Infinity" promptText="Seleccione un remitente..."/>
+
+            <GridPane fx:id="panelNuevoRemitente" hgap="10.0" vgap="8.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="28.0"/>
+                    <ColumnConstraints percentWidth="36.0"/>
+                    <ColumnConstraints percentWidth="36.0"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                </rowConstraints>
+                <Label text="Código (ENT-0000):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label text="Nombre entidad:" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Correo electrónico:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+                <TextField fx:id="txtRemCodigo" promptText="ENT-0005" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtRemNombre" promptText="Nombre ficticio" GridPane.columnIndex="1"
+                           GridPane.rowIndex="1"/>
+                <TextField fx:id="txtRemCorreo" promptText="correo@ejemplo.cl" GridPane.columnIndex="2"
+                           GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="8.0" styleClass="card-panel">
+            <Label styleClass="section-title" text="2. Datos Generales de la Solicitud"/>
+            <GridPane hgap="12.0" vgap="8.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="32.0"/>
+                    <ColumnConstraints percentWidth="68.0"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                </rowConstraints>
+
+                <Label text="Código (ENV-0000):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="ENV-0010" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtDescripcion" promptText="Detalle de la carga a transportar"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Cantidad de envíos (1
