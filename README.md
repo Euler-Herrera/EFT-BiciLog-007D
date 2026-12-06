@@ -38,7 +38,7 @@ La aplicación reemplaza las planillas permitiendo:
 - **Sección:** 007D
 - **Docente:**  Ricardo Mauricio Gonzalez
 - **Variantes asignadas:** `R2` (máximo 5 solicitudes por remitente) e `I2` (estilo visual diferenciado por estado en filas de tabla)
-- **Repositorio público:** https://github.com/Euler-Herrera/EFT-BiciLog-007D
+- **Repositorio público:** https://github.com/Euler-Herrera/EXAMEN-TRANSVERSAL-BICILOG
 
 ---
 
