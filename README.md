@@ -36,7 +36,7 @@ La aplicación reemplaza las planillas permitiendo:
 | Euler Herrera | [@Euler-Herrera](https://github.com/Euler-Herrera) | Configuración inicial del repositorio, estructura base y apoyo en persistencia |
 
 - **Sección:** 007D
-- **Docente:** [COMPLETAR]
+- **Docente:**  Ricardo Mauricio Gonzalez
 - **Variantes asignadas:** `R2` (máximo 5 solicitudes por remitente) e `I2` (estilo visual diferenciado por estado en filas de tabla)
 - **Repositorio público:** https://github.com/Euler-Herrera/EFT-BiciLog-007D
 
@@ -300,4 +300,4 @@ classDiagram
 
 ## Créditos
 
-Proyecto desarrollado por **Valentina Sepúlveda** y **Euler Herrera** (Sección **007D**) para la asignatura **DSY1102 – Programación Orientada a Objetos** (EFT 2026-2). Docente: **[COMPLETAR]**.
+Proyecto desarrollado por **Valentina Sepúlveda** y **Euler Herrera** (Sección **007D**) para la asignatura **DSY1102 – Programación Orientada a Objetos**. Docente: **[ Ricardo Mauricio Gonzalez]**.
