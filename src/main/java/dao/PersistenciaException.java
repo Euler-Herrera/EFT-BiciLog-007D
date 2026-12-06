@@ -10,3 +10,4 @@ public class PersistenciaException extends Exception {
         super(mensaje, causa);
     }
 }
+
